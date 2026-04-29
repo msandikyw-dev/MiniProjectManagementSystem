@@ -1,8 +1,8 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using MiniProjectManagementSystem.Models;
+using MiniProjectManagementSystem.WebApp.Models;
+using System.Diagnostics;
 
-namespace MiniProjectManagementSystem.Controllers
+namespace MiniProjectManagementSystem.WebApp.Controllers
 {
     public class HomeController : Controller
     {

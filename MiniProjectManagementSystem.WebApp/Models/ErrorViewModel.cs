@@ -1,4 +1,4 @@
-namespace MiniProjectManagementSystem.Models
+namespace MiniProjectManagementSystem.WebApp.Models
 {
     public class ErrorViewModel
     {
