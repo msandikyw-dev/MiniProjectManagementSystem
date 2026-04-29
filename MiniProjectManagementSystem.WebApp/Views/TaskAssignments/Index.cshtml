@@ -1,0 +1,78 @@
+@model MiniProjectManagementSystem.Domain.Features.TaskAssignment.TaskAssignmentModels.TaskAssignmentListResponse
+
+@{
+    ViewData["Title"] = "Task Assignments";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5 fw-bold text-info">Task Assignments</h1>
+        <a asp-action="Create" asp-route-taskId="@ViewBag.TaskId" class="btn btn-info btn-lg shadow-sm rounded-pill text-white">
+            <i class="bi bi-person-plus-fill me-2"></i>Assign New User
+        </a>
+    </div>
+
+    @if (!Model.Success)
+    {
+        <div class="alert alert-danger shadow-sm border-0 rounded-3">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.Message
+        </div>
+    }
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light text-muted text-uppercase small fw-bold">
+                        <tr>
+                            <th class="ps-4">Task</th>
+                            <th>Assigned User</th>
+                            <th>Assigned Date</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Data != null && Model.Data.Any())
+                        {
+                            foreach (var item in Model.Data)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">@item.TaskTitle</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                                @(item.UserName.Substring(0, 1).ToUpper())
+                                            </div>
+                                            @item.UserName
+                                        </div>
+                                    </td>
+                                    <td>@item.CreatedAt.ToString("g")</td>
+                                    <td class="text-end pe-4">
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to remove this assignment?');">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-3">
+                                                <i class="bi bi-person-x-fill me-1"></i> Remove
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted italic">
+                                    <i class="bi bi-person-badge display-1 mb-3 d-block opacity-25"></i>
+                                    No assignments found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}

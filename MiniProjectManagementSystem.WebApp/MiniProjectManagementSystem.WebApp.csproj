@@ -6,4 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MiniProjectManagementSystem.Domain\MiniProjectManagementSystem.Domain.csproj" />
+    <ProjectReference Include="..\MiniProjectManagementSystem.Shared\MiniProjectManagementSystem.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Refit.HttpClientFactory" Version="10.1.6" />
+  </ItemGroup>
+
 </Project>
